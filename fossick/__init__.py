@@ -1,4 +1,4 @@
-__version__ = "0.1.32"
+__version__ = "0.1.33"
 from .search import *
 from .core import *
 from .quality import *
