@@ -2,6 +2,11 @@
 
 <!-- do not remove -->
 
+## 0.1.31
+
+- `search` returns the real address of each Brave result. Brave Search writes its result links as `/go/v1/<token>`. fossick reads the address from the check page at `https://search.brave.com/go/v1/<token>`. Before, these relative links reached callers unchanged, and no reader could open them.
+- `search` drops a result whose link stays relative: a cloaked link whose check page fails, or any other relative link.
+
 ## 0.1.30
 
 - fossick needs scrapling 0.5.1 or later. scrapling 0.5 removed `DynamicFetcher` and `AsyncDynamicSession`, so `fetch(heavy=True)`, `fetch(stealthy=True)`, `fetch(auto=True)` escalation, `browser_session`, `crawl(heavy=True)` and `google()` all failed with `BrowserUnavailable` or `ImportError`.
