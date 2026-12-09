@@ -67,9 +67,14 @@ def backends(category:str='text') -> list:
 
 CLOAKED = re.compile(r'/go/v\d+/[\w-]{20,}')  #: Brave's cloaked result path; its check page names the real address
 
+def _is_ad(href:str) -> bool:
+    "True for a Bing ad click link, which ddgs's Yahoo engine lets through after it unwraps Yahoo's redirect."
+    u = urlsplit(href)
+    return (u.hostname or '').removeprefix('www.') == 'bing.com' and u.path == '/aclick'
+
 def _uncloak(href:str, base:str, get) -> str:
-    "The address a result link stands for, or None. A cloaked link resolves through its check page; any other relative link is None."
-    if href.startswith(('http://', 'https://')): return href
+    "The address a result link stands for, or None. A cloaked link resolves through its check page; an ad or any other relative link is None."
+    if href.startswith(('http://', 'https://')): return None if _is_ad(href) else href
     url = urljoin(base, href)
     if not CLOAKED.fullmatch(urlsplit(url).path): return None
     try: resp = get('GET', url)

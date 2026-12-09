@@ -2,6 +2,10 @@
 
 <!-- do not remove -->
 
+## 0.1.32
+
+- `search` drops Bing ad links (`bing.com/aclick`). ddgs's Yahoo engine checks for these ads before it unwraps Yahoo's `/RU=` redirect. Before, an unwrapped ad reached callers as a result.
+
 ## 0.1.31
 
 - `search` returns the real address of each Brave result. Brave Search writes its result links as `/go/v1/<token>`. fossick reads the address from the check page at `https://search.brave.com/go/v1/<token>`. Before, these relative links reached callers unchanged, and no reader could open them.
