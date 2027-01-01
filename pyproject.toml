@@ -19,7 +19,7 @@ classifiers = [
 dependencies = [
     "curl-cffi>=0.15.0",
     "ddgs>=9.14.4",
-    "fastcdp>=0.0.17",
+    "fastcdp>=0.0.17,<0.0.49",
     "fastcore>=1.12.31",
     "pdf-oxide>=0.3.67",
     "pdflite>=0.0.1",
@@ -39,9 +39,9 @@ Documentation = "https://vedicreader.github.io/fossick/"
 fossick = "fossick.cli:main"
 fossick-mcp = "fossick.mcp:main"
 
-[project.entry-points.nbdev]
-fossick = "fossick._modidx:d"
 
+[project.entry-points.fastship]
+fossick = "fossick._modidx:d"
 [tool.hatch.version]
 path = "fossick/__init__.py"
 
@@ -56,16 +56,23 @@ include = [
     "/pyproject.toml",
 ]
 
-[tool.nbdev]
-
 [tool.uv.sources]
 fossick = { workspace = true }
 
+[tool.fastship]
+ship-path = "nbs"
+math = "dollars"
+title = "fossick"
+site-url = "https://vedicreader.github.io/fossick"
+description = "Web search, fetch, crawl, and browser automation for humans and agents"
+open-graph = true
+twitter-card = true
+toc = true
 [project.optional-dependencies]
 dev = [
     "flashrank>=0.2.10",       # `method='flashrank'`, imported on use
     "ipykernel>=7.3.0",
-    "nbdev>=3.3.25",
+    "fastship>=0.1.56",
     "notebook>=7.5.5",
 ]
 
