@@ -2,6 +2,7 @@ __version__ = "0.1.33"
 from .search import *
 from .core import *
 from .quality import *
+from .provenance import *
 
 # `fossick.cdp` controls Chrome through the DevTools protocol. `fossick.shop` uses `fossick.cdp`.
 # Their imports (fastcdp, playwright and scrapling) take about 1.3 s. Most callers only fetch and search.

@@ -45,6 +45,7 @@ question -> answer     -> research(q, n=5)            # search + read top N -> {
   junk sources          -> curated=True (default)      # drop SEO mirrors, rank gov/docs first, cap per domain
   country matters      -> region='au-en'              # law/price/availability. Default 'auto' reads it off the query
   recent only          -> timelimit='d'|'w'|'m'|'y'   # on search(), google() and research()
+  is a claim true?     -> verdict(claim, res['sources'])  # traces copies to the origin -> {status, origin, independent_roots, quote}
 paper title -> DOI    -> lookup_doi(title)
 -> notebook           -> url2nb(url) | pdf2nb(url_or_path)
 have a URL:
@@ -96,6 +97,8 @@ shopping cart         -> s = shop(store_url)          # never write selectors fo
 | `independence(hits)` | `threshold` | dict (`n, sources, clusters, method, confidence, limitations`) |
 | `diversity(hits)` | `threshold` | dict (`score, domains, dominant_domain, dup_urls, near_dups, sources`) |
 | `research(q)` | `n`, `engine` ('search'\|'google'), `region`, `timelimit`, `curated`, `intent`, `facets`, `rewrite`, `sel`, `chars` | dict (`query, sources, digest, dropped, region, curation, plan`); each source has `date`, `queries` |
+| `verdict(claim, sources)` | `fetch`, `ratings`, `q`, `official`, `hops` | dict (`status, why, origin, origin_kind, origin_date, independent_roots, roots, best_reputation, quote, chain, conflicts`). status is `confirmed`, `single-origin`, `weak-origin`, `conflict` or `unknown` |
+| `reputation(url)` | `q`, `ratings`, `official` | dict (`score` 0..1, `kind`, `why`) |
 | `check_url(url)` | `allow_private` | url, or raises `BlockedURL` for private/loopback/metadata targets |
 | `local_host(host)` | — | bool. True for this computer or the local network. Makes no DNS look-up. |
 | `to_md(page)` | `sel`, `multi`, `wrap_tag`, `readability` (None: the whole page when the article is too short) | str |
